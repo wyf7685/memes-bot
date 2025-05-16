@@ -1,0 +1,22 @@
+[project]
+name = "memes"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13,<4.0"
+dependencies = [
+    "nonebot2[httpx,websockets]>=2.4.2",
+    "nonebot-adapter-onebot>=2.4.6",
+    "nonebot-plugin-orm[default]>=0.7.7",
+    "nonebot-plugin-memes-api>=0.5.1",
+]
+
+[tool.pyright]
+pythonVersion = "3.13"
+pythonPlatform = "All"
+typeCheckingMode = "standard"
+ignore = ["data"]             # nbp-orm stuff
+
+[tool.nonebot]
+plugins = ["nonebot_plugin_memes_api"]
+plugin_dirs = []
