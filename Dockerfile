@@ -30,5 +30,5 @@ ENV PYTHONPATH=/app \
 
 COPY --from=venv /app/.venv /app/.venv
 
-VOLUME [ "/app/config", "/app/data" ]
+VOLUME [ "/app/config", "/app/data", "/app/src" ]
 CMD [ "uv", "run", "bot.py" ]

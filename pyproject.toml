@@ -19,4 +19,4 @@ ignore = ["data"]             # nbp-orm stuff
 
 [tool.nonebot]
 plugins = ["nonebot_plugin_memes_api"]
-plugin_dirs = []
+plugin_dirs = ["src/plugins"]
