@@ -7,7 +7,6 @@ config = {
     "command_start": ["", "/"],
     "localstore_use_cwd": True,
     "meme_generator_base_url": os.environ.get("MEME_GENERATOR_BASE_URL"),
-    # "onebot_ws_urls": [os.environ.get("ONEBOT_WS_URL", "ws://localhost:8080")],
     "milky_clients": [
         {
             "host": os.environ.get("MILKY_HOST", "localhost"),

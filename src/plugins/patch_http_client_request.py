@@ -1,10 +1,15 @@
-import contextlib
 from typing import Protocol, override
 
 import nonebot
 from nonebot.drivers import Request, Response
+from pydantic import BaseModel
 
 
+class Config(BaseModel):
+    proxy: str | None = None
+
+
+proxy = nonebot.get_plugin_config(Config).proxy
 driver = nonebot.get_driver()
 logger = nonebot.logger.opt(colors=True)
 
@@ -30,13 +35,13 @@ def patch_request[T](original: _RequestCall[T]) -> _RequestCall[T]:
     return request
 
 
-with contextlib.suppress(ImportError):
+if "aiohttp" in driver.type:
     from nonebot.drivers.aiohttp import Session as AIOHTTPSession
 
     AIOHTTPSession.request = patch_request(AIOHTTPSession.request)
     logger.success("Patched <g>AIOHTTPSession</g>.<y>request</y>")
 
-with contextlib.suppress(ImportError):
+if "httpx" in driver.type:
     from nonebot.drivers.httpx import Session as HTTPXSession
 
     HTTPXSession.request = patch_request(HTTPXSession.request)
