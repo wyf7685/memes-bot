@@ -1,14 +1,15 @@
 [project]
 name = "memes"
 version = "0.1.0"
-description = "Add your description here"
+description = "memes component of Bot7685"
 readme = "README.md"
 requires-python = ">=3.13,<4.0"
 dependencies = [
     "nonebot2[httpx,websockets]>=2.5.0",
-    "nonebot-plugin-orm[default]>=0.7.7",
+    "nonebot-plugin-orm[aiosqlite]>=0.7.7",
     "nonebot-plugin-memes-api>=0.5.1",
     "nonebot-adapter-milky>=1.2.0",
+    "httpx2[http2]>=2.17.0",
 ]
 
 [tool.pyright]

@@ -1,4 +1,9 @@
 import os
+
+import httpx2
+
+httpx2.alias_httpx()
+
 import nonebot
 from nonebot.adapters.milky import Adapter
 
@@ -10,7 +15,7 @@ config = {
     "milky_clients": [
         {
             "host": os.environ.get("MILKY_HOST", "localhost"),
-            "port": int(os.environ.get("MILKY_PORT", 8080)),
+            "port": int(os.environ.get("MILKY_PORT", "8080")),
             "access_token": os.environ.get("MILKY_ACCESS_TOKEN"),
         }
     ],

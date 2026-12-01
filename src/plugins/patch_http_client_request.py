@@ -16,7 +16,7 @@ logger = nonebot.logger.opt(colors=True)
 
 class _RequestCall[T](Protocol):
     async def __call__(  # sourcery skip: instance-method-first-arg-name
-        self_,  # noqa: N805  # pyright: ignore[reportSelfClsParameterName]
+        self_,  # pyright: ignore[reportSelfClsParameterName]
         self: T,
         setup: Request,
     ) -> Response: ...
@@ -25,10 +25,9 @@ class _RequestCall[T](Protocol):
 def patch_request[T](original: _RequestCall[T]) -> _RequestCall[T]:
     @override
     async def request(self: T, setup: Request) -> Response:
-        if setup.url.host is not None:
-            if setup.url.host == "multimedia.nt.qq.com.cn":
-                setup.url = setup.url.with_scheme("http")
-                logger.debug(f"Changed scheme to http: <c>{setup.url}</c>")
+        if setup.url.host is not None and setup.url.host == "multimedia.nt.qq.com.cn":
+            setup.url = setup.url.with_scheme("http")
+            logger.debug(f"Changed scheme to http: <c>{setup.url}</c>")
 
         return await original(self, setup)
 
