@@ -1,36 +1,21 @@
-FROM python:3.14-slim-bookworm AS venv
+FROM ghcr.io/astral-sh/uv:latest@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
+FROM python:3.14-slim-bookworm@sha256:4d84f2ac464feeb211ba2fdc3e8766446938404b01ab71b16171404119d20b85 AS python-base
 
-WORKDIR /app
-
-RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
-    --mount=type=cache,target=/var/lib/apt,sharing=locked \
-    apt-get update && \
-    apt-get install -y --no-install-recommends \
-    ca-certificates
-
+FROM python-base AS venv
+WORKDIR /build
 COPY pyproject.toml uv.lock ./
 RUN --mount=type=cache,target=/root/.cache/uv \
-    --mount=type=bind,from=ghcr.io/astral-sh/uv:latest,source=/uv,target=/bin/uv \
-    uv venv /opt/venv && \
-    . /opt/venv/bin/activate && \
-    uv sync --locked --active --no-dev --link-mode copy
+    --mount=type=bind,from=uv,source=/uv,target=/bin/uv \
+    UV_PROJECT_ENVIRONMENT=/opt/venv uv sync --locked --no-dev --link-mode copy
 
-FROM python:3.14-slim-bookworm AS app
-
-RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
-    --mount=type=cache,target=/var/lib/apt,sharing=locked \
-    apt-get update && \
-    apt-get install -y --no-install-recommends \
-    ca-certificates nano && \
-    rm -rf /var/lib/apt/lists/*
-
+FROM python-base AS app
 WORKDIR /app
-
 ENV TZ=Asia/Shanghai \
     VIRTUAL_ENV=/opt/venv \
     PATH="/opt/venv/bin:$PATH"
 
 COPY --from=venv /opt/venv /opt/venv
+COPY bot.py ./
+COPY src/ ./src/
 
-VOLUME [ "/app" ]
-CMD [ "python", "bot.py" ]
+ENTRYPOINT ["python3", "bot.py"]
